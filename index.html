@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteador de 0 a 100</title>
+    <style>
+        /* Reset básico e fontes */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: #333;
+        }
+
+        /* Container Principal */
+        .container {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #1e1b4b;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Display do Número Sorteado */
+        .resultado-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150px;
+            margin-bottom: 2rem;
+        }
+
+        #numero {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #4f46e5;
+            transition: transform 0.3s ease;
+        }
+
+        /* Efeito de animação ao sortear */
+        .sorteando {
+            animation: balanco 0.1s ease-in-out infinite;
+        }
+
+        /* Botão */
+        .btn-sortear {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-sortear:hover {
+            background-color: #4338ca;
+        }
+
+        .btn-sortear:active {
+            transform: scale(0.98);
+        }
+
+        /* Animação CSS */
+        @keyframes balanco {
+            0% { transform: translateY(-5px); }
+            50% { transform: translateY(5px); }
+            100% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sorteador Numérico</h1>
+        <p>Clique no botão para sortear de 0 a 100</p>
+        
+        <div class="resultado-container">
+            <span id="numero">--</span>
+        </div>
+
+        <button class="btn-sortear" onclick="sortearNumero()">Sortear</button>
+    </div>
+
+    <script>
+        function sortearNumero() {
+            const numeroDisplay = document.getElementById('numero');
+            const botao = document.querySelector('.btn-sortear');
+            
+            // Desativa o botão temporariamente durante o efeito
+            botao.disabled = true;
+            numeroDisplay.classList.add('sorteando');
+            
+            // Efeito visual de "carregamento" rodando números aleatórios rapidamente
+            let lances = 0;
+            const intervalo = setInterval(() => {
+                numeroDisplay.innerText = Math.floor(Math.random() * 101);
+                lances++;
+                
+                if (lances > 10) {
+                    clearInterval(intervalo);
+                    
+                    // Resultado Final (Número de 0 a 100)
+                    const numeroFinal = Math.floor(Math.random() * 101);
+                    numeroDisplay.innerText = numeroFinal;
+                    
+                    // Remove animação e reativa o botão
+                    numeroDisplay.classList.remove('sorteando');
+                    botao.disabled = false;
+                }
+            }, 50);
+        }
+    </script>
+
+</body>
+</html>
+
